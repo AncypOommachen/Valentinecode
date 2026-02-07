@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Jeffin 💖</title>
+
+<style>
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #ded9da, #ff7eb3);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .card {
+    background: white;
+    padding: 25px;
+    border-radius: 18px;
+    width: 90%;
+    max-width: 360px;
+    text-align: center;
+    box-shadow: 0 12px 25px rgba(0,0,0,0.25);
+  }
+
+  h1 {
+    color: #ff4d6d;
+  }
+
+  #counter {
+    color: #ff4d6d;
+    font-weight: bold;
+    margin-top: 10px;
+  }
+
+  #question {
+    font-size: 18px;
+    margin: 20px 0;
+  }
+
+  .buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+  }
+
+  button {
+    border: none;
+    padding: 10px 22px;
+    border-radius: 10px;
+    font-size: 16px;
+    cursor: pointer;
+  }
+
+  .yes {
+    background: #ff4d6d;
+    color: white;
+  }
+
+  .no {
+    background: #eee;
+  }
+
+  #final {
+    display: none;
+    font-size: 20px;
+    color: #ff4d6d;
+    font-weight: bold;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1>Hey Jeffin 💕</h1>
+
+  <div id="counter">Question 1 / 7</div>
+
+  <div id="question">
+    Are you ready, my love?
+  </div>
+
+  <div class="buttons">
+    <button class="yes" onclick="yesClick()">Yes 💖</button>
+    <button class="no" onclick="noClick()">No 😅</button>
+  </div>
+
+  <div id="final">
+    I knew it 😘  
+    Jeffin, will you be my Valentine forever? 💍❤️
+  </div>
+</div>
+
+<script>
+  const questions = [
+    "Jeffin, do you like me?",
+    "Do you enjoy talking with me?",
+    "Do I make you smile?",
+    "Do you feel happy when we’re together?",
+    "Do you trust me?",
+    "Do you care about us?",
+    "Do you love me? ❤️"
+  ];
+
+  const funnyNoReplies = [
+    "😂 Wrong answer, Jeffin!",
+    "😏 Are you sure, my love?",
+    "🙄 That NO looks suspicious!",
+    "🤣 Nice joke, try again!",
+    "😜 I’ll wait… click YES!",
+    "🤭 Jeffin, don’t lie!"
+  ];
+
+  let index = 0;
+  const total = questions.length;
+
+  function yesClick() {
+    if (index < total) {
+      document.getElementById("counter").textContent =e
+        `Question ${index + 1} / ${total}`;
+
+      document.getElementById("question").textContent = questions[index];
+      index++;
+    } else {
+      document.getElementById("counter").style.display = "none";
+      document.getElementById("question").style.display = "none";
+      document.querySelector(".buttons").style.display = "none";
+      document.getElementById("final").style.display = "block";
+    }
+  }
+
+  function noClick() {
+    const random = Math.floor(Math.random() * funnyNoReplies.length);
+    document.getElementById("question").textContent =
+      funnyNoReplies[random];
+  }
+</script>
+
+</body>
+</html>
